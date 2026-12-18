@@ -1,10 +1,15 @@
 class Solution {
 public:
     int findFinalValue(vector<int>& nums, int original) {
-        unordered_set<int> s(nums.begin(), nums.end());
-        while (s.find(original) != s.end()) {
-            original *= 2;
+        
+        sort(nums.begin(),nums.end());
+        for(int i = 0; i < nums.size(); i++){
+            if(nums[i] == original){
+                original = original * 2;
+                
+            }
         }
+
         return original;
     }
 };
